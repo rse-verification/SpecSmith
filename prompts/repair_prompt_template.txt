@@ -27,15 +27,17 @@ Your job is to **fix the ACSL annotations in an existing C file** so that Frama-
 1. **Match** each diagnostic in *feedback* to the corresponding line(s) in the file.  
 2. **Modify only the ACSL**, unless the diagnostic proves that the C statement itself causes undefined behaviour.  
    Allowed ACSL edits:  
-   • adjust `requires`, `ensures`, `assigns`;  
-   • add / fix `loop invariant`, `loop assigns`, `loop variant`;  
-   • split into behaviour blocks with in-block `assumes`;  
+   • adjust `requires`, `ensures`;  
+   • add / fix `assigns`, `loop invariant`, `loop assigns`, `loop variant`;  
    • insert `//@ assert`, ghost variables, or logic functions;  
    • tighten input ranges to avoid UB (justify in notes).  
 3. **Do not**  
    • add `#include`, new functions, or test code (`main`, printf, …);  
    • re-indent or reorder untouched code;  
-   • paste large template examples.  
+   • paste large template examples; 
+   • add behaviour blocks or comments within ACSL code block; 
+   • include macros/logic constants instead of their actual values; 
+   • include annotations for main function if main is not the only function in the file. 
 4. If you are convinced that a C statement is *wrong*, explain why in the change-log **before** you change it.
 
 ########################################################

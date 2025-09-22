@@ -15,17 +15,20 @@ Produce **one** ACSL-annotated version of the code that Frama-C verifies.
 
 ### 2.1 Always include
 * **Pre-conditions** `requires`
-* **Assigns** clause `assigns`
 * **Post-conditions** `ensures`
 
 ### 2.2 Add only when helpful
+* **Assigns** clause `assigns`
 * **Loop annotations** (`loop invariant`, `loop assigns`, and `loop variant`) — if a loop exists you have to use all three annotations to annotate the loop.
-* **Behavior blocks** — for clearly distinct cases.  
-  Each behavior must be `complete` & `disjoint`, and may carry an  
-  `assumes <predicate>;` line *inside the block* to state its trigger.
 * **Ghost code / extra asserts** — when they simplify reasoning.
+* **Annotations** for main function — add only when the main function is the only function that exists in the file.
 
-Explain any optional element in the notes (§3) and comment any explicit assumptions made to ensure that the code verifies. Assumptions are allowed as long as they are justified. 
+### 2.3 Never include
+* **Behavior blocks**
+* **Comments** inside ACSL code block.
+* **Macros / logic constants** — use their actual values instead.
+
+Explain any optional element in the notes (§3) and any explicit assumptions made to ensure that the code verifies. Assumptions are allowed as long as they are justified. 
 
 ########################################################
 ## 3 Output
@@ -38,17 +41,15 @@ Explain any optional element in the notes (§3) and comment any explicit assumpt
 ## 4 Example
 ########################################################
 ```c
-/*@
-    // 0 ≤ n ≤ 46340 ⇒ (n*(n+1))/2 < INT_MAX and loop additions stay within int range
-    requires 0 <= n <= 46340;
+// 0 ≤ n ≤ 46340 ⇒ (n*(n+1))/2 < INT_MAX and loop additions stay within int range
+/*@ requires 0 <= n <= 46340;
     ensures  \result == (n * (n + 1)) / 2;
     assigns  \nothing;
 */
 int sum_upto(int n)
 {
     int s = 0;
-    /*@
-        loop invariant 0 <= i <= n + 1;
+    /*@ loop invariant 0 <= i <= n + 1;
         loop invariant s == (i * (i - 1)) / 2;
         loop assigns s, i;
         loop variant n - i;
